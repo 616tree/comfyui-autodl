@@ -25,7 +25,8 @@
 │   └── extra_model_paths.yaml        # 模型/输出指向数据盘
 ├── scripts/
 │   ├── setup.sh                      # 一键初始化：拉代码 + 装依赖 + 配路径
-│   └── start.sh                      # 一键启动：显存自适应 + 端口探测 + 自检
+│   ├── start.sh                      # 一键启动：显存自适应 + 端口探测 + 自检
+│   └── deploy_models.sh              # 一键部署 MOSS / H3 / Krea2 模型与节点
 ├── .dockerignore
 └── .gitignore
 ```
@@ -49,6 +50,28 @@ bash scripts/start.sh
 看到 `[start] ComfyUI 就绪 -> http://127.0.0.1:6006` 即部署成功。
 
 > 可选：安装 ComfyUI-Manager → `INSTALL_MANAGER=1 bash scripts/setup.sh`
+
+### 部署 MOSS-Image / MiniMax H3 / Krea2
+
+三个模型合计约 120GB+，建议数据盘预留 **200GB**。Krea2 为 gated 模型，需先在 Hugging Face 网页接受协议并提供 `HF_TOKEN`。
+
+```bash
+# 三个都装（Krea2 需 token）
+HF_TOKEN=hf_xxx bash scripts/deploy_models.sh
+
+# 或只装指定模型
+MODELS="h3 krea2" HF_TOKEN=hf_xxx bash scripts/deploy_models.sh
+```
+
+脚本会自动下载权重到数据盘缓存、软链到 ComfyUI 模型目录，并安装所需节点（KJNodes、TaiYang_MultiImage）。完成后重启 ComfyUI。
+
+| 模型 | 用途 | Hugging Face 仓库 | 备注 |
+| --- | --- | --- | --- |
+| MOSS-Image | 文生图（5B，约 11GB 显存） | `OpenMOSS-Team/MOSS-Image` | 需 `TESpeedMoss` 加速节点（可选） |
+| MiniMax H3 | 视频生成 + 原生立体声 | `Comfy-Org/MiniMax-H3` | ComfyUI ≥ 0.30；高级工作流需 ≥ 0.42 |
+| Krea2 | 文生图（Raw/Turbo） | `krea/Krea-2-Raw`、`krea/Krea-2-Turbo` | gated，需 HF_TOKEN；Turbo 为 8 步蒸馏版 |
+
+> Remark: 模型权重不入库（体积过大），仅通过脚本按需下载到 AutoDL 数据盘；发布镜像时把它们保存在实例系统盘之外。
 
 ## 方案 B：用 Dockerfile 自行构建
 
