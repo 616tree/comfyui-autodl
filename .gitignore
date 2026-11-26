@@ -1,0 +1,25 @@
+# 大文件与生成物不入库
+*.ckpt
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.onnx
+*.bin
+models/
+output/
+input/
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store

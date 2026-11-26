@@ -1,0 +1,15 @@
+.git
+.gitignore
+README.md
+models
+output
+input
+logs
+*.log
+*.ckpt
+*.safetensors
+*.gguf
+*.pt
+*.pth
+__pycache__
+.venv

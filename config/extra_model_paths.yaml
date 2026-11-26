@@ -1,0 +1,15 @@
+# ComfyUI extra_model_paths
+# 模型统一放在 AutoDL 数据盘 /root/autodl-tmp/ComfyUI/，不占用系统盘
+autodl:
+    base_path: /root/autodl-tmp/ComfyUI/
+    checkpoints: models/checkpoints
+    loras: models/loras
+    vae: models/vae
+    clip_vision: models/clip_vision
+    controlnet: models/controlnet
+    embeddings: models/embeddings
+    upscale_models: models/upscale_models
+    diffusion_models: models/diffusion_models
+    text_encoders: models/text_encoders
+    output: output
+    input: input
