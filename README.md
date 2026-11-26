@@ -2,6 +2,8 @@
 
 用于 **AutoDL / AutoDL.Art 镜像发布** 的 ComfyUI 部署仓库。提供 Dockerfile、实例内一键初始化脚本和一键启动脚本；在 AutoDL 上保存镜像后，把本仓库地址填到镜像发布页的 GitHub 项目字段即可。
 
+**仓库地址**：https://github.com/616tree/comfyui-autodl
+
 ## 环境规格
 
 | 项目 | 版本 / 说明 |
@@ -34,7 +36,7 @@
 
 ```bash
 # 1) 拉本仓库到实例（在 AutoDL 终端执行）
-git clone <本仓库地址> /root/comfyui-autodl
+git clone https://github.com/616tree/comfyui-autodl.git /root/comfyui-autodl
 cd /root/comfyui-autodl
 
 # 2) 一键初始化
